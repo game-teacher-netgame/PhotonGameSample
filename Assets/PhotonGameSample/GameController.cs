@@ -14,7 +14,7 @@ using PhotonGameSample.Infrastructure; // 追加
 /// </summary>
 public class GameController : MonoBehaviour
 {
-    const int MAX_PLAYERS = 2; // Maximum number of players allowed in the game
+    const int MAX_PLAYERS = 3; // Maximum number of players allowed in the game
     const int COUNTDOWN_SECONDS = 5; // カウントダウン時間（秒）
 
     // ゲーム終了管理
