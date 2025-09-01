@@ -21,6 +21,11 @@ public class Item : NetworkBehaviour // NetworkBehaviourを継承します
     [Networked, OnChangedRender(nameof(OnItemActiveChanged))]
     public bool IsItemActive { get; set; } = true;
 
+    void Start()
+    {
+        // Start()は使用しません。Spawned()で初期化します。
+    }
+
     public override void Spawned()  // Start()の代わり。Spawnedメソッドは、オブジェクトがスポーンされたときに呼び出されます
     {
         // 初期位置を保存

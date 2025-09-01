@@ -10,6 +10,7 @@ public class GameUIManager : MonoBehaviour
     [Header("Player Score UI References")]
     [SerializeField] private TextMeshProUGUI player1ScoreText;
     [SerializeField] private TextMeshProUGUI player2ScoreText;
+    [SerializeField] private TextMeshProUGUI player3ScoreText;
 
     private Dictionary<int, TextMeshProUGUI> playerScoreTexts = new Dictionary<int, TextMeshProUGUI>();
     
@@ -165,6 +166,10 @@ public class GameUIManager : MonoBehaviour
         else if (playerId == 2 && player2ScoreText != null)
         {
             scoreText = player2ScoreText;
+        }
+        else if (playerId == 3 && player3ScoreText != null)
+        {
+            scoreText = player3ScoreText;
         }
 
         if (scoreText != null)

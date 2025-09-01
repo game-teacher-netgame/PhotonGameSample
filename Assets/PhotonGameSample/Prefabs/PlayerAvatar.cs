@@ -116,7 +116,7 @@ public class PlayerAvatar : NetworkBehaviour
         }
     }
 
-    private void ApplyScoreDelta(int delta, string reason)
+    public void ApplyScoreDelta(int delta, string reason)
     {
         int before = Score;
         Score = Score + delta;
@@ -173,6 +173,17 @@ public class PlayerAvatar : NetworkBehaviour
         // 移動処理（入力が有効な場合のみ）
         if (HasStateAuthority && inputEnabled)
         {
+            // デフォルト速度
+            float normalSpeed = 2.0f;
+            float dashSpeed = 5.0f;
+
+            // 右Shiftキー判定
+            bool isDash = Input.GetKey(KeyCode.RightShift);
+
+            // 移動速度を切り替え
+            characterController.maxSpeed = isDash ? dashSpeed : normalSpeed;
+
+
             var cameraRotation = Quaternion.Euler(0f, Camera.main.transform.rotation.eulerAngles.y, 0f);
             var inputDirection = new Vector3(Input.GetAxis("Horizontal"), 0f, Input.GetAxis("Vertical"));
             
