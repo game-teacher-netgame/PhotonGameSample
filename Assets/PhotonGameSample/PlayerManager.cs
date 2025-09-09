@@ -57,7 +57,7 @@ public class PlayerManager : MonoBehaviour
                 nullAvatarStreaks[id] = streak;
                 if (streak >= NULL_PRUNE_THRESHOLD)
                 {
-                    Debug.LogWarning($"PlayerManager: Pruning null avatar entry playerId={id} after {streak} consecutive detections");
+                    //Debug.LogWarning($"PlayerManager: Pruning null avatar entry playerId={id} after {streak} consecutive detections");
                     allPlayerAvatars.Remove(id);
                     nullAvatarStreaks.Remove(id);
                     pruned = true;
@@ -80,18 +80,18 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     public void RebuildFromSceneAvatars()
     {
-        Debug.Log("PlayerManager: RebuildFromSceneAvatars start");
+        //Debug.Log("PlayerManager: RebuildFromSceneAvatars start");
         allPlayerAvatars.Clear();
         var avatars = FindObjectsByType<PlayerAvatar>(FindObjectsSortMode.None);
         foreach (var av in avatars)
         {
             if (av != null && av.playerId > 0)
             {
-                Debug.Log($"PlayerManager: Rebuild registering playerId={av.playerId} instanceID={av.GetInstanceID()}");
+                //Debug.Log($"PlayerManager: Rebuild registering playerId={av.playerId} instanceID={av.GetInstanceID()}");
                 RegisterPlayerAvatar(av);
             }
         }
-        Debug.Log($"PlayerManager: RebuildFromSceneAvatars end count={allPlayerAvatars.Count}");
+        //Debug.Log($"PlayerManager: RebuildFromSceneAvatars end count={allPlayerAvatars.Count}");
     }
 
     /// <summary>
@@ -117,24 +117,24 @@ public class PlayerManager : MonoBehaviour
             if (allPlayerAvatars.Count > 0)
             {
                 var registeredIds = string.Join(", ", allPlayerAvatars.Keys);
-                Debug.Log($"PlayerManager: Currently registered player IDs: [{registeredIds}]");
+                //Debug.Log($"PlayerManager: Currently registered player IDs: [{registeredIds}]");
                 
                 foreach (var kvp in allPlayerAvatars)
                 {
                     var registeredAvatar = kvp.Value;
                     if (registeredAvatar != null)
                     {
-                        Debug.Log($"PlayerManager: Registered Player {kvp.Key} - GameObject: {registeredAvatar.gameObject.name}, InstanceID: {registeredAvatar.GetInstanceID()}, Active: {registeredAvatar.gameObject.activeInHierarchy}");
+                        //Debug.Log($"PlayerManager: Registered Player {kvp.Key} - GameObject: {registeredAvatar.gameObject.name}, InstanceID: {registeredAvatar.GetInstanceID()}, Active: {registeredAvatar.gameObject.activeInHierarchy}");
                     }
                     else
                     {
-                        Debug.LogWarning($"PlayerManager: Registered Player {kvp.Key} has null avatar reference!");
+                        //Debug.LogWarning($"PlayerManager: Registered Player {kvp.Key} has null avatar reference!");
                     }
                 }
             }
 
             var allAvatars = FindObjectsByType<PlayerAvatar>(FindObjectsSortMode.None);
-            Debug.Log($"PlayerManager: Found {allAvatars.Length} PlayerAvatars in scene");
+            //Debug.Log($"PlayerManager: Found {allAvatars.Length} PlayerAvatars in scene");
             
             // すべてのPlayerAvatarの詳細情報を出力
             for (int i = 0; i < allAvatars.Length; i++)
@@ -142,14 +142,14 @@ public class PlayerManager : MonoBehaviour
                 var avatar = allAvatars[i];
                 if (avatar != null)
                 {
-                    Debug.Log($"PlayerManager: Avatar[{i}] - GameObject: {avatar.gameObject.name}, playerId: {avatar.playerId}, InstanceID: {avatar.GetInstanceID()}");
-                    Debug.Log($"PlayerManager: Avatar[{i}] - HasStateAuthority: {avatar.HasStateAuthority}, HasInputAuthority: {avatar.HasInputAuthority}");
-                    Debug.Log($"PlayerManager: Avatar[{i}] - Object.HasStateAuthority: {avatar.Object.HasStateAuthority}, Object.HasInputAuthority: {avatar.Object.HasInputAuthority}");
-                    Debug.Log($"PlayerManager: Avatar[{i}] - NickName: '{avatar.NickName.Value}', GameObject.activeInHierarchy: {avatar.gameObject.activeInHierarchy}");
+                    //Debug.Log($"PlayerManager: Avatar[{i}] - GameObject: {avatar.gameObject.name}, playerId: {avatar.playerId}, InstanceID: {avatar.GetInstanceID()}");
+                    //Debug.Log($"PlayerManager: Avatar[{i}] - HasStateAuthority: {avatar.HasStateAuthority}, HasInputAuthority: {avatar.HasInputAuthority}");
+                    //Debug.Log($"PlayerManager: Avatar[{i}] - Object.HasStateAuthority: {avatar.Object.HasStateAuthority}, Object.HasInputAuthority: {avatar.Object.HasInputAuthority}");
+                    //Debug.Log($"PlayerManager: Avatar[{i}] - NickName: '{avatar.NickName.Value}', GameObject.activeInHierarchy: {avatar.gameObject.activeInHierarchy}");
                 }
                 else
                 {
-                    Debug.LogWarning($"PlayerManager: Avatar[{i}] is null");
+                    //Debug.LogWarning($"PlayerManager: Avatar[{i}] is null");
                 }
             }
             
@@ -158,17 +158,17 @@ public class PlayerManager : MonoBehaviour
             {
                 if (avatar != null)
                 {
-                    Debug.Log($"PlayerManager: Checking avatar - GameObject: {avatar.gameObject.name}, playerId: {avatar.playerId}");
-                    Debug.Log($"PlayerManager: Avatar NetworkBehaviour info - HasStateAuthority: {avatar.HasStateAuthority}, HasInputAuthority: {avatar.HasInputAuthority}");
-                    Debug.Log($"PlayerManager: Avatar Network Status - Object.HasStateAuthority: {avatar.Object.HasStateAuthority}, Object.HasInputAuthority: {avatar.Object.HasInputAuthority}");
+                    //Debug.Log($"PlayerManager: Checking avatar - GameObject: {avatar.gameObject.name}, playerId: {avatar.playerId}");
+                    //Debug.Log($"PlayerManager: Avatar NetworkBehaviour info - HasStateAuthority: {avatar.HasStateAuthority}, HasInputAuthority: {avatar.HasInputAuthority}");
+                    //Debug.Log($"PlayerManager: Avatar Network Status - Object.HasStateAuthority: {avatar.Object.HasStateAuthority}, Object.HasInputAuthority: {avatar.Object.HasInputAuthority}");
                     
                     if (!allPlayerAvatars.ContainsKey(avatar.playerId))
                     {
                         // playerId が 0 の場合は警告を出して登録をスキップ
                         if (avatar.playerId <= 0)
                         {
-                            Debug.LogWarning($"PlayerManager: Avatar has invalid playerId: {avatar.playerId}. GameObject: {avatar.gameObject.name}, InstanceID: {avatar.GetInstanceID()}");
-                            Debug.LogWarning($"PlayerManager: This might be a network sync issue or invalid spawn. Avatar will be ignored.");
+                            //Debug.LogWarning($"PlayerManager: Avatar has invalid playerId: {avatar.playerId}. GameObject: {avatar.gameObject.name}, InstanceID: {avatar.GetInstanceID()}");
+                            //Debug.LogWarning($"PlayerManager: This might be a network sync issue or invalid spawn. Avatar will be ignored.");
                             
                             // 無効なPlayerAvatarが古いものかどうかチェック
                             if (avatar.NickName.Value == null || avatar.NickName.Value == "")
@@ -183,20 +183,20 @@ public class PlayerManager : MonoBehaviour
                             continue;
                         }
                         
-                        Debug.Log($"PlayerManager: Found unregistered player {avatar.playerId}, registering...");
-                        Debug.Log($"PlayerManager: Avatar details - GameObject: {avatar.gameObject.name}, playerId: {avatar.playerId}, IsNull: {avatar == null}");
+                        //Debug.Log($"PlayerManager: Found unregistered player {avatar.playerId}, registering...");
+                        //Debug.Log($"PlayerManager: Avatar details - GameObject: {avatar.gameObject.name}, playerId: {avatar.playerId}, IsNull: {avatar == null}");
                         
                         try
                         {
-                            Debug.Log($"PlayerManager: Calling RegisterPlayerAvatar for player {avatar.playerId}");
+                            //Debug.Log($"PlayerManager: Calling RegisterPlayerAvatar for player {avatar.playerId}");
                             RegisterPlayerAvatar(avatar);
-                            Debug.Log($"PlayerManager: RegisterPlayerAvatar completed for player {avatar.playerId}");
+                            //Debug.Log($"PlayerManager: RegisterPlayerAvatar completed for player {avatar.playerId}");
                             foundNewPlayer = true;
                         }
                         catch (System.Exception ex)
                         {
-                            Debug.LogError($"PlayerManager: Exception in RegisterPlayerAvatar for player {avatar.playerId}: {ex.Message}");
-                            Debug.LogError($"PlayerManager: Exception stack trace: {ex.StackTrace}");
+                            //Debug.LogError($"PlayerManager: Exception in RegisterPlayerAvatar for player {avatar.playerId}: {ex.Message}");
+                            //Debug.LogError($"PlayerManager: Exception stack trace: {ex.StackTrace}");
                         }
                     }
                     else
@@ -263,21 +263,21 @@ public class PlayerManager : MonoBehaviour
             return;
         }
         
-        Debug.Log($"PlayerManager: RegisterPlayerAvatar called for playerId: {avatar.playerId}");
-        Debug.Log($"PlayerManager: Current registered players before: [{string.Join(", ", allPlayerAvatars.Keys)}]");
-        Debug.Log($"PlayerManager: ContainsKey check for {avatar.playerId}: {allPlayerAvatars.ContainsKey(avatar.playerId)}");
+        //Debug.Log($"PlayerManager: RegisterPlayerAvatar called for playerId: {avatar.playerId}");
+        //Debug.Log($"PlayerManager: Current registered players before: [{string.Join(", ", allPlayerAvatars.Keys)}]");
+        //Debug.Log($"PlayerManager: ContainsKey check for {avatar.playerId}: {allPlayerAvatars.ContainsKey(avatar.playerId)}");
         
         if (!allPlayerAvatars.ContainsKey(avatar.playerId))
         {
             int previousPlayerCount = allPlayerAvatars.Count; // 登録前のプレイヤー数を記録
             
-            Debug.Log($"PlayerManager: Adding player {avatar.playerId} to dictionary");
+            //Debug.Log($"PlayerManager: Adding player {avatar.playerId} to dictionary");
             allPlayerAvatars[avatar.playerId] = avatar;
             
-            Debug.Log($"PlayerManager: Subscribing to OnScoreChanged for player {avatar.playerId}");
+            //Debug.Log($"PlayerManager: Subscribing to OnScoreChanged for player {avatar.playerId}");
             avatar.OnScoreChanged += HandlePlayerScoreChanged;
 
-            Debug.Log($"PlayerManager: Registered Player {avatar.playerId} (Total: {allPlayerAvatars.Count})");
+            //Debug.Log($"PlayerManager: Registered Player {avatar.playerId} (Total: {allPlayerAvatars.Count})");
 
             // イベント発火
             OnPlayerRegistered?.Invoke(avatar);
@@ -286,11 +286,11 @@ public class PlayerManager : MonoBehaviour
             if (allPlayerAvatars.Count != previousPlayerCount)
             {
                 OnPlayerCountChanged?.Invoke(allPlayerAvatars.Count);
-                Debug.Log($"PlayerManager: Player count changed from {previousPlayerCount} to {allPlayerAvatars.Count}");
+                //Debug.Log($"PlayerManager: Player count changed from {previousPlayerCount} to {allPlayerAvatars.Count}");
             }
             else
             {
-                Debug.LogWarning($"PlayerManager: Player count did not change - this should not happen!");
+                //Debug.LogWarning($"PlayerManager: Player count did not change - this should not happen!");
             }
             
             // GameEventsも発火
@@ -301,7 +301,7 @@ public class PlayerManager : MonoBehaviour
         }
         else
         {
-            Debug.Log($"PlayerManager: Player {avatar.playerId} is already registered, skipping...");
+            //Debug.Log($"PlayerManager: Player {avatar.playerId} is already registered, skipping...");
         }
     }
 
@@ -319,7 +319,7 @@ public class PlayerManager : MonoBehaviour
             }
 
             allPlayerAvatars.Remove(playerId);
-            Debug.Log($"PlayerManager: Unregistered Player {playerId}. Total players: {allPlayerAvatars.Count}");
+            //Debug.Log($"PlayerManager: Unregistered Player {playerId}. Total players: {allPlayerAvatars.Count}");
 
             // イベント発火
             OnPlayerUnregistered?.Invoke(playerId);
@@ -345,7 +345,7 @@ public class PlayerManager : MonoBehaviour
     {
         if (allPlayerAvatars.Count == 0)
         {
-            Debug.LogWarning("PlayerManager: No players registered!");
+            //Debug.LogWarning("PlayerManager: No players registered!");
             return;
         }
         
@@ -367,7 +367,7 @@ public class PlayerManager : MonoBehaviour
         if (allPlayerAvatars.TryGetValue(playerId, out PlayerAvatar avatar) && avatar != null)
         {
             avatar.SetInputEnabled(enabled);
-            Debug.Log($"PlayerManager: Player {playerId} input {(enabled ? "enabled" : "disabled")}");
+            //Debug.Log($"PlayerManager: Player {playerId} input {(enabled ? "enabled" : "disabled")}");
         }
     }
 
@@ -378,6 +378,21 @@ public class PlayerManager : MonoBehaviour
     {
         allPlayerAvatars.TryGetValue(playerId, out PlayerAvatar avatar);
         return avatar;
+    }
+
+    /// <summary>
+    /// 指定したプレイヤーのスコアを増減する
+    /// </summary>
+    public void AddScoreToPlayer(int playerId, int delta, string reason = "")
+    {
+        if (allPlayerAvatars.TryGetValue(playerId, out PlayerAvatar avatar) && avatar != null)
+        {
+            avatar.ApplyScoreDelta(delta, reason);
+        }
+        else
+        {
+            Debug.LogWarning($"PlayerManager: AddScoreToPlayer failed - playerId={playerId} not found or avatar is null");
+        }
     }
 
     /// <summary>
@@ -402,7 +417,7 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     public (int winnerId, int highestScore, List<int> tiedPlayers) DetermineWinner()
     {
-        Debug.Log("PlayerManager: Determining winner...");
+        //Debug.Log("PlayerManager: Determining winner...");
         
         int highestScore = -1;
         int winnerId = -1;
@@ -415,7 +430,7 @@ public class PlayerManager : MonoBehaviour
             if (avatar != null)
             {
                 int score = avatar.Score;
-                Debug.Log($"PlayerManager: Player {avatarPair.Key} score: {score}");
+                //Debug.Log($"PlayerManager: Player {avatarPair.Key} score: {score}");
 
                 if (score > highestScore)
                 {
@@ -434,12 +449,12 @@ public class PlayerManager : MonoBehaviour
         // 引き分け判定：複数のプレイヤーが同じ最高スコアの場合
         if (tiedPlayers.Count > 1)
         {
-            Debug.Log($"PlayerManager: Tie detected! {tiedPlayers.Count} players with score {highestScore}");
+            //Debug.Log($"PlayerManager: Tie detected! {tiedPlayers.Count} players with score {highestScore}");
             winnerId = -1; // 引き分けを示す
         }
         else
         {
-            Debug.Log($"PlayerManager: Winner is Player {winnerId} with score {highestScore}");
+            //Debug.Log($"PlayerManager: Winner is Player {winnerId} with score {highestScore}");
         }
         
         return (winnerId, highestScore, tiedPlayers);
@@ -458,7 +473,7 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     public void ResetAllPlayersScore()
     {
-        Debug.Log("PlayerManager: Resetting all players' scores");
+        //Debug.Log("PlayerManager: Resetting all players' scores");
         
         foreach (var avatarPair in allPlayerAvatars)
         {
@@ -469,7 +484,7 @@ public class PlayerManager : MonoBehaviour
             }
         }
         
-        Debug.Log($"PlayerManager: Reset complete for {allPlayerAvatars.Count} players");
+        //Debug.Log($"PlayerManager: Reset complete for {allPlayerAvatars.Count} players");
     }
     
     /// <summary>
@@ -477,7 +492,7 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     public void ResetAllPlayersToSpawnPosition()
     {
-        Debug.Log("PlayerManager: Resetting all players to spawn position");
+        //Debug.Log("PlayerManager: Resetting all players to spawn position");
         
         foreach (var avatarPair in allPlayerAvatars)
         {
@@ -488,7 +503,7 @@ public class PlayerManager : MonoBehaviour
             }
         }
         
-        Debug.Log($"PlayerManager: Position reset complete for {allPlayerAvatars.Count} players");
+        //Debug.Log($"PlayerManager: Position reset complete for {allPlayerAvatars.Count} players");
     }
 
     /// <summary>
